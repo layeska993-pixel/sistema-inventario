@@ -1,0 +1,317 @@
+:root {
+    --fondo-pagina: #f4f6f9;
+    --fondo-panel: #eef2f6;
+    --borde-suave: #d5dde6;
+    --blanco: #ffffff;
+    --texto-principal: #1e293b;
+    --texto-secundario: #526071;
+    --institucional-primario: #1b365d;   /* Azul institucional sobrio */
+    --institucional-hover: #122642;
+    --institucional-acento: #8b1e24;   /* Detalle vinotinto / carmesí */
+    --institucional-dorado: #b88b28;   /* Detalle dorado suave */
+    --verde: #1f6e3a;
+    --rojo: #b91c1c;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--fondo-pagina);
+    color: var(--texto-principal);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Cintillo superior institucional */
+body::before {
+    content: "";
+    display: block;
+    height: 5px;
+    width: 100%;
+    background: linear-gradient(90deg, var(--institucional-primario) 0%, var(--institucional-acento) 65%, var(--institucional-dorado) 100%);
+}
+
+/* Barra superior */
+.navbar {
+    background-color: var(--blanco);
+    border-bottom: 3px solid var(--institucional-primario);
+    padding: 14px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 6px rgba(27, 54, 93, 0.06);
+}
+
+.navbar h1 {
+    font-size: 1.15rem;
+    color: var(--institucional-primario);
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 0.9rem;
+    color: var(--texto-secundario);
+}
+
+/* Contenedor principal */
+.contenedor {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    max-width: 1250px;
+    width: 100%;
+    margin: 0 auto;
+    flex: 1;
+}
+
+/* Panel izquierdo */
+.panel-izquierdo {
+    width: 310px;
+    background-color: var(--fondo-panel);
+    border: 1px solid var(--borde-suave);
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    height: fit-content;
+}
+
+.caja {
+    background-color: var(--blanco);
+    border: 1px solid var(--borde-suave);
+    border-top: 3px solid var(--institucional-primario);
+    border-radius: 6px;
+    padding: 14px;
+}
+
+.caja h2 {
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+    color: var(--institucional-primario);
+    border-bottom: 1px solid var(--fondo-panel);
+    padding-bottom: 6px;
+    font-weight: 700;
+}
+
+.caja p {
+    font-size: 0.88rem;
+    margin-bottom: 6px;
+    color: var(--texto-principal);
+}
+
+select,
+input[type="text"],
+input[type="password"],
+input[type="number"] {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--borde-suave);
+    border-radius: 5px;
+    background-color: var(--blanco);
+    color: var(--texto-principal);
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+}
+
+select:focus,
+input:focus {
+    outline: none;
+    border-color: var(--institucional-primario);
+}
+
+/* Botones */
+.btn {
+    display: inline-block;
+    width: 100%;
+    padding: 9px 12px;
+    border: none;
+    border-radius: 5px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.btn-primario {
+    background-color: var(--institucional-primario);
+    color: var(--blanco);
+}
+
+.btn-primario:hover {
+    background-color: var(--institucional-hover);
+}
+
+.btn-secundario {
+    background-color: var(--fondo-panel);
+    color: var(--institucional-primario);
+    border: 1px solid var(--borde-suave);
+}
+
+.btn-secundario:hover {
+    background-color: var(--borde-suave);
+}
+
+.btn-salir {
+    background-color: var(--institucional-acento);
+    color: var(--blanco);
+    width: auto;
+    padding: 6px 14px;
+}
+
+.btn-salir:hover {
+    background-color: var(--rojo);
+}
+
+/* Panel derecho y grilla */
+.panel-derecho {
+    flex: 1;
+    background-color: var(--blanco);
+    border: 1px solid var(--borde-suave);
+    border-top: 3px solid var(--institucional-acento);
+    border-radius: 8px;
+    padding: 18px;
+}
+
+.grid-productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 14px;
+}
+
+.tarjeta {
+    background-color: var(--fondo-pagina);
+    border: 1px solid var(--borde-suave);
+    border-radius: 6px;
+    padding: 14px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.tarjeta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(27, 54, 93, 0.08);
+    border-color: var(--institucional-primario);
+    background-color: var(--fondo-panel);
+}
+
+.tarjeta .codigo {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--institucional-acento);
+}
+
+.tarjeta .nombre {
+    font-size: 0.92rem;
+    font-weight: 600;
+    margin: 6px 0;
+    text-transform: capitalize;
+    color: var(--texto-principal);
+}
+
+.tarjeta .stock {
+    font-size: 0.82rem;
+    color: var(--verde);
+    font-weight: 700;
+}
+
+/* Pantalla de Login y Registro */
+.login-body {
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.login-card {
+    background-color: var(--blanco);
+    border: 1px solid var(--borde-suave);
+    border-top: 4px solid var(--institucional-primario);
+    border-radius: 8px;
+    padding: 32px;
+    width: 100%;
+    max-width: 390px;
+    box-shadow: 0 6px 18px rgba(27, 54, 93, 0.07);
+}
+
+.login-card h1 {
+    text-align: center;
+    margin-bottom: 6px;
+    color: var(--institucional-primario);
+    font-size: 1.35rem;
+}
+
+.login-card .subtitulo {
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--texto-secundario);
+    margin-bottom: 20px;
+}
+
+.enlace-secundario {
+    display: block;
+    text-align: center;
+    margin-top: 14px;
+    font-size: 0.85rem;
+    color: var(--institucional-primario);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.enlace-secundario:hover {
+    text-decoration: underline;
+    color: var(--institucional-acento);
+}
+
+.alerta-error {
+    background-color: #fee2e2;
+    color: var(--rojo);
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 0.85rem;
+    margin-bottom: 14px;
+    border: 1px solid #fecaca;
+}
+
+.alerta-exito {
+    background-color: #dcfce7;
+    color: var(--verde);
+    padding: 10px 16px;
+    border-radius: 5px;
+    font-size: 0.88rem;
+    max-width: 1210px;
+    margin: 14px auto 0 auto;
+    border: 1px solid #bbf7d0;
+}
+
+.alerta-exito-login {
+    background-color: #dcfce7;
+    color: var(--verde);
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 0.85rem;
+    margin-bottom: 14px;
+    border: 1px solid #bbf7d0;
+}
+
+@media (max-width: 768px) {
+    .contenedor {
+        flex-direction: column;
+    }
+
+    .panel-izquierdo {
+        width: 100%;
+    }
+}

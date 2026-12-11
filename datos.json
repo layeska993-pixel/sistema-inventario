@@ -1,0 +1,158 @@
+{
+    "usuarios": {
+        "admin": "scrypt:32768:8:1$15xgZxlCrsm8SZAH$6d48e1db86cf639e0edca6be517fcf5e05c74f803824d668c6789b043a801d02acf8b06fa33aef2e6223a64e579f44fcb6eae4d118d5af28c838def429bd96c0",
+        "laye": "scrypt:32768:8:1$wfH3SmjkUUy7m3NN$1dc5b99c9861aaab762a93ef28941759fba02ab2874999474807965b10ca52ee6a76283b0fc8ff462a5ce55680898a4469f89043bed2bb3128a736383418485b",
+        "enyerson": "scrypt:32768:8:1$Gxo1hUR2j4PEcoIo$29e185de02fac851e690d9045dc358cf1885012c7947df9fd3494f9b2fcd491cba394480a5f109c7d8b58b1d45c2c26ed77a505262c398db6fc96448f7d8731a",
+        "tibisay": "scrypt:32768:8:1$RFENmTsTIcwTBcAV$d96652ef6532942c1de00fc5716da48db84b31935a36f017335a5f61c8c8c07d3a10f7a047987d5406574c6bb3d519f7d2d492c95d84cb128cdfbc1721b4dc1a"
+    },
+    "productos": {
+        "PROD001": {
+            "nombre": "monitores",
+            "cantidad": 15
+        },
+        "PROD002": {
+            "nombre": "cpu funcionales",
+            "cantidad": 8
+        },
+        "PROD003": {
+            "nombre": "Teclados",
+            "cantidad": 30
+        },
+        "PROD004": {
+            "nombre": "laptos para repuestos",
+            "cantidad": 5
+        },
+        "PROD005": {
+            "nombre": "cpu para repuestos",
+            "cantidad": 10
+        },
+        "PROD006": {
+            "nombre": "mouse USB",
+            "cantidad": 23
+        },
+        "PROD007": {
+            "nombre": "cables de corriente",
+            "cantidad": 25
+        },
+        "PROD008": {
+            "nombre": "cable de entrada",
+            "cantidad": 30
+        },
+        "PROD009": {
+            "nombre": "servidor cisco",
+            "cantidad": 1
+        },
+        "PROD010": {
+            "nombre": "cable de video",
+            "cantidad": 20
+        },
+        "PROD011": {
+            "nombre": "cables ssd de repuesto 128gb",
+            "cantidad": 8
+        },
+        "PROD012": {
+            "nombre": "memoria ram",
+            "cantidad": 30
+        },
+        "PROD013": {
+            "nombre": "regletas de proteccion de voltaje",
+            "cantidad": 4
+        },
+        "PROD014": {
+            "nombre": "Fuentes de poder",
+            "cantidad": 11
+        },
+        "PROD015": {
+            "nombre": "Pilas de bios",
+            "cantidad": 20
+        },
+        "PROD016": {
+            "nombre": "Ventiladores y disipadores",
+            "cantidad": 25
+        },
+        "PROD017": {
+            "nombre": "Cables SATA",
+            "cantidad": 28
+        },
+        "PROD018": {
+            "nombre": "Adaptadores de audio usb",
+            "cantidad": 5
+        },
+        "PROD019": {
+            "nombre": "Conectores RJ45",
+            "cantidad": 70
+        },
+        "PROD020": {
+            "nombre": "cable de red",
+            "cantidad": 2.5
+        },
+        "PROD021": {
+            "nombre": "mouse Pad",
+            "cantidad": 20
+        },
+        "PROD022": {
+            "nombre": "Probador de cables de red",
+            "cantidad": 3
+        },
+        "PROD023": {
+            "nombre": "Ponchadora de cables RJ45",
+            "cantidad": 4
+        },
+        "PROD024": {
+            "nombre": "Generador de tonos",
+            "cantidad": 1
+        },
+        "PROD025": {
+            "nombre": "Pelacables",
+            "cantidad": 13
+        },
+        "PROD026": {
+            "nombre": "Cintas aislantes",
+            "cantidad": 16
+        },
+        "PROD027": {
+            "nombre": "alcohol isopropílico",
+            "cantidad": 10
+        },
+        "PROD028": {
+            "nombre": "mouse inalambrico",
+            "cantidad": 9
+        },
+        "PROD029": {
+            "nombre": "tarjetas madre",
+            "cantidad": 11
+        },
+        "PROD030": {
+            "nombre": "Enclosures",
+            "cantidad": 9
+        },
+        "PROD031": {
+            "nombre": "toner para impresora",
+            "cantidad": 4
+        },
+        "PROD032": {
+            "nombre": "sopladora",
+            "cantidad": 1
+        },
+        "PROD033": {
+            "nombre": "Tarjetas de video",
+            "cantidad": 14
+        },
+        "PROD034": {
+            "nombre": "pasta termica",
+            "cantidad": 8
+        },
+        "PROD035": {
+            "nombre": "cautin",
+            "cantidad": 1
+        },
+        "PROD036": {
+            "nombre": "routers",
+            "cantidad": 2
+        },
+        "PROD037": {
+            "nombre": "disco duro",
+            "cantidad": 2
+        }
+    }
+}

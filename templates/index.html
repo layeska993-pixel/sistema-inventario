@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alcaldía de Caracas — Control de Inventario</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h1>Alcaldía de Caracas — Control de Inventario</h1>
+        <div class="user-info">
+            <span>Usuario: <strong>{{ usuario }}</strong></span>
+            <a href="/register" class="btn btn-secundario" style="width: auto; padding: 6px 12px;">+ Nuevo Usuario</a>
+            <a href="/logout" class="btn btn-salir">Cerrar Sesión</a>
+        </div>
+    </nav>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="{{ 'alerta-exito' if category == 'success' else 'alerta-error' }}" style="max-width: 1210px; margin: 14px auto 0 auto;">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="contenedor">
+        <!-- Panel Izquierdo -->
+        <aside class="panel-izquierdo">
+            <div class="caja">
+                <h2>Buscar Artículo</h2>
+                <select id="comboBuscar" onchange="filtrarProducto()">
+                    <option value="">-- Selecciona un producto --</option>
+                    {% for cod, prod in productos.items() %}
+                        <option value="{{ cod }}">{{ cod }} - {{ prod['nombre'] }}</option>
+                    {% endfor %}
+                </select>
+                <button onclick="mostrarTodos()" class="btn btn-secundario">Ver todos</button>
+            </div>
+
+            <div class="caja">
+                <h2>Detalle y Edición</h2>
+                <p id="detCodigo">Código: -</p>
+                <p id="detArticulo"><strong>Artículo: Selecciona uno</strong></p>
+                <p id="detStock">Stock actual: -</p>
+
+                <form id="formEditar" method="POST" action="/actualizar-stock" style="display: none; margin-top: 12px;">
+                    <input type="hidden" name="codigo" id="inputCodigo">
+                    <label style="font-size: 0.82rem;">Nueva cantidad:</label>
+                    <input type="number" step="0.01" name="cantidad" id="inputCantidad" required>
+                    <button type="submit" class="btn btn-primario">Guardar Cambio</button>
+                </form>
+            </div>
+
+            <div class="caja">
+                <h2>Nuevo Producto</h2>
+                <form method="POST" action="/agregar-producto">
+                    <label style="font-size: 0.82rem;">Código:</label>
+                    <input type="text" name="codigo" required placeholder="Ej. PROD037">
+
+                    <label style="font-size: 0.82rem;">Nombre del artículo:</label>
+                    <input type="text" name="nombre" required placeholder="Ej. Switch 8 puertos">
+
+                    <label style="font-size: 0.82rem;">Cantidad inicial:</label>
+                    <input type="number" step="0.01" name="cantidad" required placeholder="Ej. 5">
+
+                    <button type="submit" class="btn btn-primario">Agregar Producto</button>
+                </form>
+            </div>
+        </aside>
+
+        <!-- Panel Derecho -->
+        <main class="panel-derecho">
+            <div class="grid-productos">
+                {% for cod, prod in productos.items() %}
+                <div class="tarjeta" data-codigo="{{ cod }}"
+                     onclick="seleccionarTarjeta('{{ cod }}', '{{ prod['nombre'] }}', '{{ prod['cantidad'] }}')">
+                    <div class="codigo">{{ cod }}</div>
+                    <div class="nombre">{{ prod['nombre'] }}</div>
+                    <div class="stock">Stock: {{ prod['cantidad'] }}</div>
+                </div>
+                {% endfor %}
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function seleccionarTarjeta(codigo, nombre, cantidad) {
+            document.getElementById('detCodigo').innerText = `Código: ${codigo}`;
+            document.getElementById('detArticulo').innerHTML = `<strong>Artículo: ${nombre}</strong>`;
+            document.getElementById('detStock').innerText = `Stock actual: ${cantidad} unidades`;
+
+            document.getElementById('formEditar').style.display = 'block';
+            document.getElementById('inputCodigo').value = codigo;
+            document.getElementById('inputCantidad').value = cantidad;
+        }
+
+        function filtrarProducto() {
+            const seleccionado = document.getElementById('comboBuscar').value;
+            document.querySelectorAll('.tarjeta').forEach(card => {
+                if (!seleccionado || card.dataset.codigo === seleccionado) {
+                    card.style.display = 'block';
+                    if (seleccionado) card.click();
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function mostrarTodos() {
+            document.getElementById('comboBuscar').value = "";
+            filtrarProducto();
+        }
+    </script>
+</body>
+</html>

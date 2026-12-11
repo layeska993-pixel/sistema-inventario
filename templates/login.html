@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - Inventario</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body class="login-body">
+
+    <div class="login-card">
+        <h1>Control de Inventario</h1>
+        <p class="subtitulo">Ingresa tu usuario y contraseña para continuar</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="{{ 'alerta-exito-login' if category == 'success' else 'alerta-error' }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="/login">
+            <label>Usuario</label>
+            <input type="text" name="username" required placeholder="admin">
+
+            <label>Contraseña</label>
+            <input type="password" name="password" required placeholder="••••••••">
+
+            <button type="submit" class="btn btn-primario">Ingresar</button>
+        </form>
+
+        <a href="/register" class="enlace-secundario">¿No tienes cuenta? Crear nuevo usuario</a>
+    </div>
+
+</body>
+</html>
